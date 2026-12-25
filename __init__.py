@@ -1340,6 +1340,7 @@ class RenderSettRMA(bpy.types.Operator):##Запекание емисии
                             
                             if connected_node_roughness:#если существует подключенная нода
                                 node_tree.links.new(connected_node_roughness.outputs[connected_socket_roughness],principled_node.inputs[30])#соединяем с emission color
+                                principled_node.inputs[31].default_value = 1.0
                             else:
                                 principled_node.inputs[31].default_value = 1.0
                                 roughness_value = roughness_input.default_value
@@ -1501,6 +1502,7 @@ class RenderSettRMA(bpy.types.Operator):##Запекание емисии
                                 pass
                             if connected_node_metalic:#если существует подключенная нода
                                 node_tree.links.new(connected_node_metalic.outputs[connected_socket_metalic],principled_node.inputs[30])#соединяем с emission color
+                                principled_node.inputs[31].default_value = 1.0
                             else:
                                 principled_node.inputs[30].default_value = [default_metalic_value,default_metalic_value,default_metalic_value,1.0]
                                 principled_node.inputs[31].default_value = 1.0
