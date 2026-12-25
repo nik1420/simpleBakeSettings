@@ -1380,6 +1380,7 @@ class RenderSettRMA(bpy.types.Operator):##Запекание емисии
                             node_tree.links.remove(link)
                             if mats_bc[index]:#соединяем с тем emi что был до запекания
                                 node_tree.links.new(mats_bc[index][0].outputs[mats_bc[index][1]],principled_node.inputs[30])#соединяем с emission
+                                principled_node.inputs[31].default_value = default_emission_value#возвращаем старый цвет емиссии
                     else:
                         principled_node.inputs[30].default_value = default_emission_color#возвращаем старый цвет емиссии
                         principled_node.inputs[31].default_value = default_emission_value#возвращаем старый цвет емиссии
@@ -1540,6 +1541,7 @@ class RenderSettRMA(bpy.types.Operator):##Запекание емисии
                             node_tree.links.remove(link)
                             if mats_bc[index]:#соединяем с тем emi что был до запекания
                                 node_tree.links.new(mats_bc[index][0].outputs[mats_bc[index][1]],principled_node.inputs[30])#соединяем с emission
+                                principled_node.inputs[31].default_value = default_emission_value#возвращаем старый цвет емиссии
                     else:
                         principled_node.inputs[30].default_value = default_emission_color#возвращаем старый цвет емиссии
                         principled_node.inputs[31].default_value = default_emission_value#возвращаем старый цвет емиссии
